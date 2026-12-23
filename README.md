@@ -8,7 +8,7 @@
 
 <img src="docs/overview.svg" alt="Divergence Estimator: conceptual workflow of the published method" width="100%">
 
-[Paper](https://doi.org/10.1109/ACCESS.2024.3434582) · [Getting started](#getting-started) · [Data and reproducibility](#data-and-reproducibility) · [Citation](#citation)
+[Paper](https://doi.org/10.1109/ACCESS.2024.3434582) - [Getting started](#getting-started) - [Data and reproducibility](#data-and-reproducibility) - [Citation](#citation)
 
 </div>
 
@@ -81,4 +81,4 @@ The original software is distributed under the [MIT License](LICENSE). Third-par
 
 ## Contact
 
-Patricia A. Apellániz · [Research website](https://patricia-a-apellaniz.github.io/) · [patricia.alonsod@upm.es](mailto:patricia.alonsod@upm.es)
+Patricia A. Apellániz - [Research website](https://patricia-a-apellaniz.github.io/) - [patricia.alonsod@upm.es](mailto:patricia.alonsod@upm.es)
