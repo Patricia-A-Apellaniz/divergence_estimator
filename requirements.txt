@@ -1,3 +1,9 @@
 joblib
 colorama
 pandas
+numpy
+scipy
+scikit-learn
+torch
+matplotlib
+tabulate
