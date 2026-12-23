@@ -4,7 +4,7 @@
 
 **Joint-distribution validation**
 
-[![Paper](https://img.shields.io/badge/Paper-2024-24476e)](https://doi.org/10.1109/ACCESS.2024.3434582) [![Python](https://img.shields.io/badge/Python-3.9-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Paper](https://img.shields.io/badge/Paper-2024-24476e)](https://doi.org/10.1109/ACCESS.2024.3434582) [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 <img src="docs/overview.svg" alt="Divergence Estimator: conceptual workflow of the published method" width="100%">
 
@@ -24,17 +24,17 @@ Estimate KL and Jensen–Shannon divergences between real and synthetic tabular 
 
 ## Getting started
 
-The original/current documented Python environment is **3.9**. The original documentation targets Ubuntu/Linux.
+The maintained environment was tested on Linux with **Python 3.12** and **PyTorch 2.16.0 (CPU)**. The originally documented Python version was 3.9; see [security and historical reproducibility notes](SECURITY.md) before attempting to reproduce earlier experiments.
 
 ```bash
 git clone https://github.com/Patricia-A-Apellaniz/divergence_estimator.git
 cd divergence_estimator
-python -m venv .venv
-source .venv/bin/activate  # Linux/macOS; on Windows use .venv\\Scripts\\activate
-python -m pip install -r requirements.txt
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python --torch-backend cpu -r requirements.txt -c constraints-audit.txt
+source .venv/bin/activate
 ```
 
-Direct runtime dependencies are declared in `requirements.txt`; the audit constraints capture package versions observed in a compatible CPU environment.
+Install [uv](https://docs.astral.sh/uv/) first. The pinned dependencies and constraints describe the independently tested Linux CPU environment; GPU execution and full experiments have not been retested.
 
 ## Running the experiments
 
@@ -86,12 +86,10 @@ Patricia A. Apellániz - [Research website](https://patricia-a-apellaniz.github.
 
 ## Technical checks
 
-A CPU smoke test passed during the 23 December 2026 audit in a shared Python 3.9 environment (classifier validation on generated distributions). It uses generated fixtures, not the paper's datasets, and does not reproduce the published tables or verify the complete experiment protocol. The constraints file records observed package versions, not the original experimental environment or a complete dependency lock. To attempt the same check in a clean environment (Linux, with [uv](https://docs.astral.sh/uv/)):
+On 23 December 2026 a clean, independent Python 3.12 CPU environment passed the dependency consistency check and the repository's synthetic smoke test (classifier validation on generated distributions). Run:
 
 ```bash
-uv venv --python 3.9 .venv
-uv pip install --python .venv/bin/python --torch-backend cpu -r requirements.txt -c constraints-audit.txt
 .venv/bin/python scripts/smoke_test.py
 ```
 
-The standalone clean-environment installation has not yet been verified for this repository. Historical configurations, data and results remain unchanged.
+These checks exercise generated fixtures, not the paper's datasets, and do not certify reproduction of the published results. See [SECURITY.md](SECURITY.md) for the dependency scan, known limitations and historical environment reference.
