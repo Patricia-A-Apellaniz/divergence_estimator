@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated publication."
+title: "Divergence Estimator"
+type: software
+authors:
+  - family-names: "Apellániz"
+    given-names: "Patricia A."
+  - family-names: "Jiménez"
+    given-names: "Ana"
+  - family-names: "Arroyo Galende"
+    given-names: "Borja"
+repository-code: https://github.com/Patricia-A-Apellaniz/divergence_estimator
+license: MIT
+preferred-citation:
+  type: article
+  title: "Synthetic Tabular Data Validation: A Divergence-Based Approach"
+  authors:
+    - family-names: "Apellániz"
+      given-names: "Patricia A."
+    - family-names: "Jiménez"
+      given-names: "Ana"
+    - family-names: "Arroyo Galende"
+      given-names: "Borja"
+    - family-names: "Parras"
+      given-names: "Juan"
+    - family-names: "Zazo"
+      given-names: "Santiago"
+  journal: "IEEE Access"
+  year: 2024
+  doi: 10.1109/ACCESS.2024.3434582
+  volume: "12"
+  start: 103895
+  end: 103907
