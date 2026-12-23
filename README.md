@@ -1,90 +1,84 @@
-<!-- ABOUT THE PROJECT -->
+<div align="center">
 
-## DIVERGENCE ESTIMATION
+# Divergence Estimator
 
+**Joint-distribution validation**
 
-This repository provides:
-* Necessary scripts to train the discriminator-based divergence estimator.
-* Data distributions for each experiment (already generated data too).
-* Functions to generate result tables and plots as presented in the paper. 
-* Experiments already done to save you training time.
+[![Paper](https://img.shields.io/badge/Paper-2024-24476e)](https://doi.org/10.1109/ACCESS.2024.3434582) [![Python](https://img.shields.io/badge/Python-3.9-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-For more details, see full paper [TBC]().
+<img src="docs/overview.svg" alt="Divergence Estimator: conceptual workflow of the published method" width="100%">
 
+[Paper](https://doi.org/10.1109/ACCESS.2024.3434582) · [Getting started](#getting-started) · [Data and reproducibility](#data-and-reproducibility) · [Citation](#citation)
 
-<!-- GETTING STARTED -->
-## Getting Started
-Follow these simple steps to make this project work on your local machine.
+</div>
 
-### Prerequisites
-You should have the following installed on your machine:
+## Overview
 
-* Ubuntu
-* Python 3.9.0
-* Packages in requirements.txt
-  ```sh
-  pip install -r requirements.txt
-  ```
+Estimate KL and Jensen–Shannon divergences between real and synthetic tabular datasets using probabilistic classification and density-ratio estimation. The experiments compare estimates with analytical or Monte Carlo references when available, and examine the effects of distribution complexity and sample size.
 
-### Installation
+### What's included
 
-Download the repo manually (as a .zip file) or clone it using Git.
-   ```sh
-   git clone https://github.com/Patricia-A-Apellaniz/divergence_estimator.git
-   ```
+- Script-based experiments and model evaluation.
+- Synthetic distributions and real-data comparison (Adult).
+- Saved results, tables and plots for comparison with the paper.
 
+## Getting started
 
-Already obtained table results can be found in /results/.
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+The original/current documented Python environment is **3.9**. The original documentation targets Ubuntu/Linux.
 
-<!-- USAGE EXAMPLES -->
-## Usage
+```bash
+git clone https://github.com/Patricia-A-Apellaniz/divergence_estimator.git
+cd divergence_estimator
+python -m venv .venv
+source .venv/bin/activate  # Linux/macOS; on Windows use .venv\\Scripts\\activate
+python -m pip install -r requirements.txt
+```
 
-You can specify different configurations or training parameters in main.py for every experiment. 
+The historical `requirements.txt` is incomplete: direct imports in the implementation also require NumPy, SciPy, scikit-learn and PyTorch. Additional plotting dependencies may be needed. No exact versions have been inferred from the current source; use the original environment when exact replication is required. The commands below document the workflow; they are not a claim that the current environment has been independently tested.
 
-To preprocess data, run the following command:
-   ```sh
-   python survival_analysis/preprocess_data.py
-   ```
+## Running the experiments
 
-To train/test Discriminator  and show results, run the following command:
-   ```sh
-   python main.py
-   ```
+Configure the experiment, sample sizes and seeds in [`main.py`](main.py), then run:
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+```bash
+python main.py
+```
 
+Data loading and preprocessing are handled by `data.py` and `data_utils.py`. The estimator implementation is in `estimator/`. Previously generated results are under `results/`.
 
+## Data and reproducibility
 
-[//]: # (<!-- LICENSE -->)
+The study uses simulated distributions and the [Adult dataset (UCI)](https://archive.ics.uci.edu/dataset/2/adult). The real-data protocol and the sampled subset are described in Section IV of the article. The experimental distributions can be generated using the repository code; consult the paper for the original sources and preprocessing.
 
-[//]: # (## License)
+- Cite the original data providers as well as the publication. Public availability is not a blanket right to redistribute data or pretrained artifacts.
+- Dataset-specific licenses, consent conditions and access restrictions remain applicable. The repository software license does not override them.
+- Keep experiment configurations, random seeds, package versions and the Git commit used for a run (e.g. `git rev-parse HEAD`). Save the installed environment with `python -m pip freeze` after confirming the scripts work.
+- No paper-specific Git tag or archival software DOI has been established by this documentation update; cite the publication DOI and record the precise Git commit used. Existing saved models and results are provided where available. Treat regeneration and comparison against the published results as separate verification steps.
 
-[//]: # ()
-[//]: # (Distributed under the XXX License. See `LICENSE.txt` for more information.)
+Related generator: [VAE-BGM](https://github.com/Patricia-A-Apellaniz/vae-bgm_data_generator).
 
-[//]: # ()
-[//]: # (<p align="right">&#40;<a href="#readme-top">back to top</a>&#41;</p>)
+## Citation
 
+Patricia A. Apellániz, Ana Jiménez, Borja Arroyo Galende, Juan Parras, Santiago Zazo (2024). *Synthetic Tabular Data Validation: A Divergence-Based Approach.* IEEE Access, 12, 103895-103907. [DOI: 10.1109/ACCESS.2024.3434582](https://doi.org/10.1109/ACCESS.2024.3434582).
 
+```bibtex
+@article{apellaniz2024divergenceestimator,
+  title = {Synthetic Tabular Data Validation: A Divergence-Based Approach},
+  author = {Apellániz, Patricia A. and Jiménez, Ana and Arroyo Galende, Borja and Parras, Juan and Zazo, Santiago},
+  journal = {IEEE Access},
+  year = {2024},
+  volume = {12},
+  pages = {103895--103907},
+  doi = {10.1109/ACCESS.2024.3434582}
+}
+```
 
-<!-- CONTACT -->
+Machine-readable citation metadata: [CITATION.cff](CITATION.cff).
+
+## License
+
+The original software is distributed under the [MIT License](LICENSE). Third-party code, datasets and model artifacts remain subject to their own terms; see the data and reproducibility section.
+
 ## Contact
 
-Patricia A. Apellaniz - patricia.alonsod@upm.es
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-[//]: # (<!-- ACKNOWLEDGMENTS -->)
-
-[//]: # (## Acknowledgments)
-
-[//]: # ()
-[//]: # (* []&#40;&#41;)
-
-[//]: # (* []&#40;&#41;)
-
-[//]: # (* []&#40;&#41;)
-
-[//]: # (<p align="right">&#40;<a href="#readme-top">back to top</a>&#41;</p>)
+Patricia A. Apellániz · [Research website](https://patricia-a-apellaniz.github.io/) · [patricia.alonsod@upm.es](mailto:patricia.alonsod@upm.es)
